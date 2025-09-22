@@ -477,10 +477,12 @@ if (CUDA_VERSION VERSION_LESS 11.5.0)
   message("CUDA_VERSION check pass ${CUDA_VERSION}")
 endif()
 
+
+# Force lineinfo in all builds for debugging Cutlass kernels
+list(APPEND CUTLASS_CUDA_NVCC_FLAGS -lineinfo)
 # Don't leak lineinfo in release builds
 if (NOT CMAKE_BUILD_TYPE MATCHES "Release")
   list(APPEND CUTLASS_CUDA_CLANG_FLAGS -gmlt)
-  list(APPEND CUTLASS_CUDA_NVCC_FLAGS -lineinfo)
 endif()
 
 if (CUTLASS_CLANG_DEVICE_COMPILE)
